@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0a2540" />
+<meta name="description" content="GlobalTrack Express — Premium worldwide shipment tracking and logistics. Real-time visibility across 150+ countries." />
+<title>GlobalTrack Express — Global Logistics & Real-Time Shipment Tracking</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div id="loader">
+  <div class="loader-brand">
+    <span class="logo-icon"><i class="fa-solid fa-paper-plane"></i></span>
+    GlobalTrack
+  </div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-icon"><i class="fa-solid fa-paper-plane"></i></span>
+      GlobalTrack
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#tracking">Track</a></li>
+      <li><a href="#quote">Get Quote</a></li>
+      <li><a href="#coverage">Coverage</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      <a href="#tracking" class="btn btn-ghost">Track Shipment</a>
+      <a href="#quote" class="btn btn-primary">Get Quote</a>
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=80" alt="Global logistics" loading="eager">
+  </div>
+  <div class="hero-grid-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <span class="hero-badge"><span class="pulse"></span> Live tracking across 150+ countries</span>
+      <h1>Track Your Shipment <span class="accent">Anywhere in the World.</span></h1>
+      <p class="hero-sub">Real-time visibility, secure handling, and on-time delivery across air, sea, and road — trusted by Fortune 500 companies and individuals worldwide.</p>
+      <div class="hero-ctas">
+        <a href="#tracking" class="btn btn-primary btn-lg"><i class="fa-solid fa-magnifying-glass-location"></i> Track Shipment</a>
+        <a href="#quote" class="btn btn-ghost btn-lg"><i class="fa-solid fa-calculator"></i> Get a Quote</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><i class="fa-solid fa-shield-halved"></i> ISO 9001 Certified</div>
+        <div class="trust-item"><i class="fa-solid fa-award"></i> IATA Member</div>
+        <div class="trust-item"><i class="fa-solid fa-lock"></i> Fully Insured</div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="track-box" id="tracking">
+        <div class="track-box-head">
+          <h3><i class="fa-solid fa-location-crosshairs"></i> Track Your Package</h3>
+          <div class="track-tabs">
+            <button class="track-tab active">Tracking ID</button>
+            <button class="track-tab">Reference</button>
+          </div>
+        </div>
+        <form class="track-input-wrap" id="trackForm" onsubmit="return false;">
+          <i class="fa-solid fa-barcode input-icon"></i>
+          <input type="text" class="track-input" id="trackInput" placeholder="Enter tracking number (e.g. TRK123456789)" autocomplete="off">
+          <button type="submit" class="track-btn" id="trackBtn">Track <i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+        <div class="track-suggestions">
+          <span>Try:</span>
+          <span class="suggestion-chip" data-code="TRK123456789">TRK123456789</span>
+          <span class="suggestion-chip" data-code="TRK987654321">TRK987654321</span>
+          <span class="suggestion-chip" data-code="TRK555666777">TRK555666777</span>
+          <span class="suggestion-chip" data-code="TRK111222333">TRK111222333</span>
+        </div>
+      </div>
+
+      <div class="live-card" style="margin-top:20px">
+        <div class="live-card-head">
+          <h4><i class="fa-solid fa-satellite-dish" style="color:var(--accent)"></i> Live Activity</h4>
+          <span class="live-indicator"><span class="dot"></span> LIVE</span>
+        </div>
+        <div class="live-feed" id="liveFeed"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRACKING RESULT ============ -->
+<section class="tracking-result" id="trackingResult">
+  <div class="container">
+    <div class="track-card">
+      <div class="track-header">
+        <div class="track-id-block">
+          <h3>Shipment Details</h3>
+          <span class="code" id="resCode">TRK123456789 <button onclick="navigator.clipboard.writeText(this.parentElement.textContent.trim().split(' ')[0]);this.innerHTML='<i class=\'fa-solid fa-check\'></i>';setTimeout(()=>this.innerHTML='<i class=\'fa-solid fa-copy\'></i>',1500)" aria-label="Copy"><i class="fa-solid fa-copy"></i></button></span>
+        </div>
+        <span class="status-badge in-transit" id="resBadge"><i class="fa-solid fa-plane"></i> In Transit</span>
+      </div>
+
+      <!-- Route visualization -->
+      <div class="route-visual">
+        <div class="route-point">
+          <div class="flag" id="resOriginFlag">🇺🇸</div>
+          <div class="code" id="resOriginCode">JFK</div>
+          <div class="city" id="resOriginCity">New York, USA</div>
+        </div>
+        <div class="route-line" id="routeLine" style="--progress:50%">
+          <i class="fa-solid fa-plane"></i>
+        </div>
+        <div class="route-point">
+          <div class="flag" id="resDestFlag">🇦🇪</div>
+          <div class="code" id="resDestCode">DXB</div>
+          <div class="city" id="resDestCity">Dubai, UAE</div>
+        </div>
+      </div>
+
+      <div class="track-details">
+        <div class="detail-item"><div class="label">Sender</div><div class="value" id="resSender">Acme Corp, USA</div></div>
+        <div class="detail-item"><div class="label">Receiver</div><div class="value" id="resReceiver">John Doe, UAE</div></div>
+        <div class="detail-item"><div class="label">Package</div><div class="value" id="resPackage">Electronics — 12 kg</div></div>
+        <div class="detail-item"><div class="label">Method</div><div class="value" id="resMethod"><i class="fa-solid fa-plane"></i> Air Freight</div></div>
+        <div class="detail-item"><div class="label">Current Location</div><div class="value" id="resLocation">Frankfurt Hub, DE</div></div>
+        <div class="detail-item"><div class="label">Est. Delivery</div><div class="value" id="resEta">June 23, 2026</div></div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-head">
+          <h4>Delivery Progress</h4>
+          <div class="progress-pct" id="progressPct">0%</div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      </div>
+
+      <div class="timeline" id="timeline"></div>
+
+      <div class="track-actions">
+        <button class="btn btn-ghost" onclick="window.print()"><i class="fa-solid fa-print"></i> Print Details</button>
+        <button class="btn btn-ghost" onclick="shareTracking()"><i class="fa-solid fa-share-nodes"></i> Share Tracking</button>
+        <button class="btn btn-primary" onclick="document.getElementById('trackingResult').classList.remove('active');window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-xmark"></i> Close</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUSTED BY ============ -->
+<section class="trusted">
+  <div class="container">
+    <div class="trusted-head"><p>Trusted by industry leaders worldwide</p></div>
+    <div class="trusted-logos">
+      <div class="trusted-logo"><i class="fa-solid fa-building"></i> ACME Corp</div>
+      <div class="trusted-logo"><i class="fa-solid fa-industry"></i> NorthBridge</div>
+      <div class="trusted-logo"><i class="fa-solid fa-microchip"></i> TechNova</div>
+      <div class="trusted-logo"><i class="fa-solid fa-gem"></i> LuxeGroup</div>
+      <div class="trusted-logo"><i class="fa-solid fa-leaf"></i> GreenPath</div>
+      <div class="trusted-logo"><i class="fa-solid fa-bolt"></i> Voltex</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="eyebrow">Our Services</span>
+      <h2>End-to-End Logistics Solutions</h2>
+      <p>From a single parcel to full container loads, we deliver tailored shipping solutions built for speed, safety, and scale.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-icon"><i class="fa-solid fa-plane"></i></div><h3>Air Freight</h3><p>Fast, reliable air cargo services with global airport coverage and priority handling.</p><a class="learn-more">Learn more <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="service-card reveal reveal-delay-1"><div class="service-icon"><i class="fa-solid fa-ship"></i></div><h3>Ocean Freight</h3><p>Cost-effective sea shipping for FCL & LCL shipments across every major port worldwide.</p><a class="learn-more">Learn more <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="service-card reveal reveal-delay-2"><div class="service-icon"><i class="fa-solid fa-truck-fast"></i></div><h3>Road Transport</h3><p>Cross-border and domestic trucking with GPS-tracked fleets and on-time delivery.</p><a class="learn-more">Learn more <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="service-card reveal"><div class="service-icon"><i class="fa-solid fa-bolt"></i></div><h3>Express Delivery</h3><p>Same-day and next-day delivery for urgent parcels with guaranteed time-definite service.</p><a class="learn-more">Learn more <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="service-card reveal reveal-delay-1"><div class="service-icon"><i class="fa-solid fa-earth-americas"></i></div><h3>International Shipping</h3><p>Door-to-door global shipping with full documentation, duties handling, and compliance.</p><a class="learn-more">Learn more <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="service-card reveal reveal-delay-2"><div class="service-icon"><i class="fa-solid fa-warehouse"></i></div><h3>Warehousing</h3><p>Secure, climate-controlled storage with inventory management and fulfillment services.</p><a class="learn-more">Learn more <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="service-card reveal"><div class="service-icon"><i class="fa-solid fa-file-shield"></i></div><h3>Customs Clearance</h3><p>Expert customs brokerage that keeps your shipments moving through borders smoothly.</p><a class="learn-more">Learn more <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="service-card reveal reveal-delay-1"><div class="service-icon"><i class="fa-solid fa-box-open"></i></div><h3>Packaging & Crating</h3><p>Professional packing for fragile, oversized, and high-value items with full insurance.</p><a class="learn-more">Learn more <i class="fa-solid fa-arrow-right"></i></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="section why-section">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="eyebrow">Why Choose Us</span>
+      <h2>Built for Trust. Engineered for Speed.</h2>
+      <p>Every shipment is backed by decades of logistics expertise and a commitment to excellence.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="why-icon"><i class="fa-solid fa-rocket"></i></div><h4>Fast Delivery</h4><p>Industry-leading transit times with priority routing.</p></div>
+      <div class="why-card reveal reveal-delay-1"><div class="why-icon"><i class="fa-solid fa-globe"></i></div><h4>Worldwide Shipping</h4><p>Operational presence in 150+ countries and territories.</p></div>
+      <div class="why-card reveal reveal-delay-2"><div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div><h4>Secure Packaging</h4><p>Tamper-proof handling with full insurance coverage.</p></div>
+      <div class="why-card reveal"><div class="why-icon"><i class="fa-solid fa-satellite-dish"></i></div><h4>Live Tracking</h4><p>Real-time GPS visibility at every stage of transit.</p></div>
+      <div class="why-card reveal reveal-delay-1"><div class="why-icon"><i class="fa-solid fa-headset"></i></div><h4>24/7 Support</h4><p>Multilingual customer care, always one click away.</p></div>
+      <div class="why-card reveal reveal-delay-2"><div class="why-icon"><i class="fa-solid fa-tag"></i></div><h4>Affordable Pricing</h4><p>Transparent rates with no hidden fees or surprises.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal"><div class="stat-num"><span class="counter" data-target="150">0</span><span class="plus">+</span></div><div class="stat-label">Countries Served</div></div>
+      <div class="stat-item reveal reveal-delay-1"><div class="stat-num"><span class="counter" data-target="500">0</span><span class="plus">K+</span></div><div class="stat-label">Packages Delivered</div></div>
+      <div class="stat-item reveal reveal-delay-2"><div class="stat-num"><span class="counter" data-target="98">0</span><span class="plus">%</span></div><div class="stat-label">Customer Satisfaction</div></div>
+      <div class="stat-item reveal reveal-delay-3"><div class="stat-num"><span class="counter" data-target="10">0</span><span class="plus">+</span></div><div class="stat-label">Years Experience</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="eyebrow">How It Works</span>
+      <h2>Simple. Fast. Reliable.</h2>
+      <p>Shipping your package is easier than ever — just three simple steps.</p>
+    </div>
+    <div class="steps-wrap">
+      <div class="steps-grid">
+        <div class="step-card reveal"><div class="step-num">1</div><h3>Book Your Shipment</h3><p>Request a quote online or schedule a pickup from your doorstep in minutes.</p></div>
+        <div class="step-card reveal reveal-delay-1"><div class="step-num">2</div><h3>Track Your Package</h3><p>Follow your shipment in real time with live updates at every checkpoint.</p></div>
+        <div class="step-card reveal reveal-delay-2"><div class="step-num">3</div><h3>Receive Your Delivery</h3><p>Your package arrives safely and on schedule — guaranteed.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="eyebrow">Testimonials</span>
+      <h2>Trusted by Thousands Worldwide</h2>
+      <p>Hear from customers who rely on GlobalTrack for their most important shipments.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial reveal">
+        <i class="fa-solid fa-quote-right quote-icon"></i>
+        <div class="stars">★★★★★</div>
+        <p>"GlobalTrack delivered our critical equipment from Germany to Dubai two days ahead of schedule. The live tracking gave our team complete peace of mind."</p>
+        <div class="testimonial-author"><div class="author-avatar">SA</div><div class="author-info"><h5>Sarah Al-Mansouri</h5><span>Operations Director, TechNova UAE</span></div></div>
+      </div>
+      <div class="testimonial reveal reveal-delay-1">
+        <i class="fa-solid fa-quote-right quote-icon"></i>
+        <div class="stars">★★★★★</div>
+        <p>"Their customs clearance team saved us weeks of delays. Professional, transparent, and genuinely helpful — we've made them our exclusive logistics partner."</p>
+        <div class="testimonial-author"><div class="author-avatar">JM</div><div class="author-info"><h5>James Mitchell</h5><span>CEO, NorthBridge Imports</span></div></div>
+      </div>
+      <div class="testimonial reveal reveal-delay-2">
+        <i class="fa-solid fa-quote-right quote-icon"></i>
+        <div class="stars">★★★★★</div>
+        <p>"I shipped fragile artwork internationally and it arrived in perfect condition. The packaging and handling were beyond expectations. Highly recommended!"</p>
+        <div class="testimonial-author"><div class="author-avatar">LC</div><div class="author-info"><h5>Lina Chen</h5><span>Gallery Owner, Singapore</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COVERAGE MAP ============ -->
+<section class="section" id="coverage">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="eyebrow">Global Coverage</span>
+      <h2>Delivering Across Every Continent</h2>
+      <p>Our network spans the globe, connecting businesses and customers in more than 150 countries.</p>
+    </div>
+    <div class="map-wrap reveal">
+      <svg class="world-map" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+        <path class="land" d="M150,140 Q180,120 220,130 L260,140 Q290,150 300,180 L290,220 Q270,240 240,235 L200,230 Q170,220 160,190 Z"/>
+        <path class="land" d="M310,130 Q360,110 420,120 L480,130 Q520,150 530,190 L520,240 Q490,260 440,255 L380,250 Q340,240 320,210 Z"/>
+        <path class="land" d="M540,140 Q600,120 680,130 L760,140 Q820,160 840,200 L830,250 Q790,270 720,265 L640,260 Q580,250 550,220 Z"/>
+        <path class="land" d="M280,260 Q320,250 360,270 L380,320 Q370,370 340,390 L310,380 Q280,350 275,310 Z"/>
+        <path class="land" d="M470,260 Q520,250 570,270 L590,320 Q580,370 540,390 L500,380 Q470,350 465,310 Z"/>
+        <path class="land" d="M760,300 Q810,290 860,310 L880,350 Q870,390 830,400 L790,390 Q760,360 755,330 Z"/>
+        <g>
+          <circle class="map-point-ring" cx="220" cy="180" r="4"/>
+          <circle class="map-point" cx="220" cy="180" r="4"/>
+          <circle class="map-point-ring" cx="260" cy="200" r="4" style="animation-delay:.3s"/>
+          <circle class="map-point" cx="260" cy="200" r="4"/>
+          <circle class="map-point-ring" cx="310" cy="170" r="4" style="animation-delay:.6s"/>
+          <circle class="map-point" cx="310" cy="170" r="4"/>
+          <circle class="map-point-ring" cx="420" cy="170" r="4" style="animation-delay:.2s"/>
+          <circle class="map-point" cx="420" cy="170" r="4"/>
+          <circle class="map-point-ring" cx="500" cy="180" r="4" style="animation-delay:.5s"/>
+          <circle class="map-point" cx="500" cy="180" r="4"/>
+          <circle class="map-point-ring" cx="550" cy="200" r="4" style="animation-delay:.8s"/>
+          <circle class="map-point" cx="550" cy="200" r="4"/>
+          <circle class="map-point-ring" cx="650" cy="180" r="4" style="animation-delay:.4s"/>
+          <circle class="map-point" cx="650" cy="180" r="4"/>
+          <circle class="map-point-ring" cx="720" cy="200" r="4" style="animation-delay:.7s"/>
+          <circle class="map-point" cx="720" cy="200" r="4"/>
+          <circle class="map-point-ring" cx="800" cy="220" r="4" style="animation-delay:.1s"/>
+          <circle class="map-point" cx="800" cy="220" r="4"/>
+          <circle class="map-point-ring" cx="330" cy="320" r="4" style="animation-delay:.9s"/>
+          <circle class="map-point" cx="330" cy="320" r="4"/>
+          <circle class="map-point-ring" cx="520" cy="330" r="4" style="animation-delay:.35s"/>
+          <circle class="map-point" cx="520" cy="330" r="4"/>
+          <circle class="map-point-ring" cx="820" cy="350" r="4" style="animation-delay:.55s"/>
+          <circle class="map-point" cx="820" cy="350" r="4"/>
+        </g>
+      </svg>
+      <div class="map-stats">
+        <div class="map-stat"><div class="big">150+</div><div class="small">Countries</div></div>
+        <div class="map-stat"><div class="big">420+</div><div class="small">Cities</div></div>
+        <div class="map-stat"><div class="big">85</div><div class="small">Warehouses</div></div>
+        <div class="map-stat"><div class="big">6</div><div class="small">Continents</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUOTE CALCULATOR ============ -->
+<section class="section quote-section" id="quote">
+  <div class="container">
+    <div class="quote-inner">
+      <div class="quote-content reveal">
+        <span class="eyebrow" style="color:#ffb380">Instant Quote</span>
+        <h2>Get a Shipping Quote in Seconds</h2>
+        <p>Calculate your shipping cost instantly with our smart rate engine. Transparent pricing, no hidden fees.</p>
+        <ul class="quote-features">
+          <li><i class="fa-solid fa-circle-check"></i> Instant price calculation</li>
+          <li><i class="fa-solid fa-circle-check"></i> Multiple service options</li>
+          <li><i class="fa-solid fa-circle-check"></i> No hidden fees or surcharges</li>
+          <li><i class="fa-solid fa-circle-check"></i> Volume discounts available</li>
+        </ul>
+      </div>
+      <div class="quote-form reveal reveal-delay-1">
+        <h3><i class="fa-solid fa-calculator"></i> Rate Calculator</h3>
+        <div class="quote-row">
+          <div class="quote-field"><label>From</label><input type="text" id="qFrom" placeholder="City or ZIP" value="New York"></div>
+          <div class="quote-field"><label>To</label><input type="text" id="qTo" placeholder="City or ZIP" value="Dubai"></div>
+        </div>
+        <div class="quote-row">
+          <div class="quote-field"><label>Weight (kg)</label><input type="number" id="qWeight" placeholder="0.0" value="5"></div>
+          <div class="quote-field">
+            <label>Service</label>
+            <select id="qService">
+              <option value="1.8">Express (1-3 days)</option>
+              <option value="1.2" selected>Air Freight (3-7 days)</option>
+              <option value="0.8">Ocean (15-35 days)</option>
+              <option value="1.0">Road (5-14 days)</option>
+            </select>
+          </div>
+        </div>
+        <button class="quote-submit" onclick="calcQuote()"><i class="fa-solid fa-calculator"></i> Calculate Rate</button>
+        <div class="quote-result" id="quoteResult">
+          <div class="label">Estimated Cost</div>
+          <div class="price" id="quotePrice">$0.00</div>
+          <div class="note">*Final price may vary based on exact dimensions and destination</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MOBILE APP ============ -->
+<section class="section app-section">
+  <div class="container app-inner">
+    <div class="app-content reveal">
+      <span class="eyebrow">Mobile App</span>
+      <h2>Track on the Go, Anytime, Anywhere</h2>
+      <p>Download the GlobalTrack app and get instant notifications, live GPS tracking, and one-tap rebooking — all in your pocket.</p>
+      <ul class="app-features">
+        <li><i class="fa-solid fa-circle-check"></i> Real-time GPS tracking with push notifications</li>
+        <li><i class="fa-solid fa-circle-check"></i> Instant quotes and booking in seconds</li>
+        <li><i class="fa-solid fa-circle-check"></i> Digital proof of delivery & e-signatures</li>
+        <li><i class="fa-solid fa-circle-check"></i> 24/7 in-app live chat support</li>
+      </ul>
+      <div class="app-buttons">
+        <a href="#" class="app-btn"><i class="fa-brands fa-apple"></i><div><span class="small">Download on the</span><span class="big">App Store</span></div></a>
+        <a href="#" class="app-btn"><i class="fa-brands fa-google-play"></i><div><span class="small">Get it on</span><span class="big">Google Play</span></div></a>
+      </div>
+    </div>
+    <div class="app-mockup reveal reveal-delay-2">
+      <div class="phone-mockup">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-content">
+            <h4>Welcome back 👋</h4>
+            <p>Your active shipments</p>
+          </div>
+          <div class="phone-card">
+            <div class="mini">Tracking Number</div>
+            <div class="track">TRK123456789</div>
+            <div class="status">● In Transit</div>
+          </div>
+          <div class="phone-card-2">
+            <div class="mini">Progress</div>
+            <div class="mini-progress"><div class="mini-progress-fill"></div></div>
+            <div class="eta">ETA: June 23, 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>Everything you need to know about shipping, tracking, and our services.</p>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item reveal"><button class="faq-q">How do I track my shipment? <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><div class="faq-a-inner">Simply enter your tracking number (e.g. TRK123456789) in the search box at the top of this page and click "Track Now". You'll receive real-time status updates including current location, estimated delivery, and full shipment history.</div></div></div>
+      <div class="faq-item reveal"><button class="faq-q">How long does international shipping take? <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><div class="faq-a-inner">Transit times depend on the service selected: Express (1–3 business days), Air Freight (3–7 days), Ocean Freight (15–35 days), and Road Transport (5–14 days depending on route). You'll receive an exact ETA at booking.</div></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Do you handle customs clearance? <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><div class="faq-a-inner">Yes. Our licensed customs brokers manage all documentation, duties, taxes, and regulatory compliance for both origin and destination countries — so your shipment moves through borders without delay.</div></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Is my shipment insured? <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><div class="faq-a-inner">All shipments include basic liability coverage. For high-value or fragile items, we offer comprehensive cargo insurance up to the full declared value. Coverage options are presented during booking.</div></div></div>
+      <div class="faq-item reveal"><button class="faq-q">What items are prohibited from shipping? <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><div class="faq-a-inner">Prohibited items include hazardous materials, explosives, illegal substances, counterfeit goods, and certain live animals or plants. A full list is available in our shipping guidelines, and our team is happy to advise on specific items.</div></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Can I schedule a pickup from my location? <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><div class="faq-a-inner">Absolutely. Book a doorstep pickup through our website, mobile app, or by calling customer service. We operate pickup services in all major cities across our network — typically available same-day or next-day.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact-section" id="contact">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="eyebrow">Get in Touch</span>
+      <h2>We're Here to Help</h2>
+      <p>Have questions or need a custom quote? Our logistics experts are ready to assist you 24/7.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Contact Information</h3>
+        <p>Reach out through any channel — we typically respond within minutes.</p>
+        <ul class="contact-list">
+          <li><div class="ci"><i class="fa-solid fa-phone"></i></div><div><span class="lbl">Phone</span><span class="val">+1 (800) 555-0199</span></div></li>
+          <li><div class="ci"><i class="fa-solid fa-envelope"></i></div><div><span class="lbl">Email</span><span class="val">support@globaltrack.com</span></div></li>
+          <li><div class="ci"><i class="fa-brands fa-whatsapp"></i></div><div><span class="lbl">WhatsApp</span><span class="val">+1 (800) 555-0200</span></div></li>
+          <li><div class="ci"><i class="fa-solid fa-comments"></i></div><div><span class="lbl">Live Chat</span><span class="val">Available 24/7</span></div></li>
+          <li><div class="ci"><i class="fa-solid fa-location-dot"></i></div><div><span class="lbl">Headquarters</span><span class="val">200 Logistics Ave, New York, NY 10001</span></div></li>
+        </ul>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <form class="contact-form reveal reveal-delay-1" onsubmit="handleContact(event)">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input type="text" required placeholder="John Doe"></div>
+          <div class="form-group"><label>Email</label><input type="email" required placeholder="john@example.com"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Phone</label><input type="tel" placeholder="+1 555 000 0000"></div>
+          <div class="form-group"><label>Service</label><select><option>Air Freight</option><option>Ocean Freight</option><option>Road Transport</option><option>Express Delivery</option><option>Warehousing</option><option>Customs Clearance</option></select></div>
+        </div>
+        <div class="form-group"><label>Message</label><textarea required placeholder="Tell us about your shipment..."></textarea></div>
+        <button type="submit" class="submit-btn">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" style="color:#fff"><span class="logo-icon"><i class="fa-solid fa-paper-plane"></i></span>GlobalTrack</a>
+        <p>A global leader in logistics and shipment tracking, connecting businesses and customers across 150+ countries with speed, security, and care.</p>
+        <div class="newsletter">
+          <input type="email" placeholder="Your email">
+          <button aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Partners</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <ul class="footer-links">
+          <li><a href="#">Air Freight</a></li>
+          <li><a href="#">Ocean Freight</a></li>
+          <li><a href="#">Road Transport</a></li>
+          <li><a href="#">Express Delivery</a></li>
+          <li><a href="#">Warehousing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Support</h5>
+        <ul class="footer-links">
+          <li><a href="#tracking">Track Shipment</a></li>
+          <li><a href="#quote">Get Quote</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 GlobalTrack Express. All rights reserved.</div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING ============ -->
+<div class="floating">
+  <button class="float-btn back-top" id="backTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <a href="https://wa.me/18005550200" class="float-btn whatsapp-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+</div>
+
+<!-- ============ MOBILE STICKY BAR ============ -->
+<div class="mobile-sticky">
+  <a href="#tracking" class="btn btn-ghost"><i class="fa-solid fa-magnifying-glass-location"></i> Track</a>
+  <a href="#quote" class="btn btn-primary"><i class="fa-solid fa-calculator"></i> Get Quote</a>
+</div>
+
+<script>
+/* ============ LOADER ============ */
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('hidden'),700));
+
+/* ============ NAVBAR ============ */
+const navbar=document.getElementById('navbar');
+const backTop=document.getElementById('backTop');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>30);
+  backTop.classList.toggle('visible',window.scrollY>500);
+},{passive:true});
+backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ============ MOBILE MENU ============ */
+const menuToggle=document.getElementById('menuToggle');
+const navLinks=document.getElementById('navLinks');
+menuToggle.addEventListener('click',()=>{
+  const open=navLinks.classList.toggle('open');
+  menuToggle.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';
+});
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{
+  navLinks.classList.remove('open');
+  menuToggle.innerHTML='<i class="fa-solid fa-bars"></i>';
+}));
+
+/* ============ THEME TOGGLE ============ */
+const themeToggle=document.getElementById('themeToggle');
+const savedTheme=localStorage.getItem('gt-theme')||'light';
+document.documentElement.setAttribute('data-theme',savedTheme);
+themeToggle.innerHTML=savedTheme==='dark'?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>';
+themeToggle.addEventListener('click',()=>{
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('gt-theme',next);
+  themeToggle.innerHTML=next==='dark'?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>';
+});
+
+/* ============ LIVE FEED ============ */
+const liveRoutes=[
+  {icon:'fa-plane',code:'TRK847291',cities:'JFK → LHR',status:'In Transit',cls:'transit'},
+  {icon:'fa-ship',code:'TRK553102',cities:'SHA → ROT',status:'At Sea',cls:'transit'},
+  {icon:'fa-truck',code:'TRK918473',cities:'BER → PAR',status:'Delivered',cls:'delivered'},
+  {icon:'fa-plane',code:'TRK274618',cities:'DXB → SIN',status:'In Transit',cls:'transit'},
+  {icon:'fa-box',code:'TRK639284',cities:'NRT → SYD',status:'Customs',cls:'customs'},
+  {icon:'fa-truck-fast',code:'TRK482716',cities:'LAX → MIA',status:'Delivered',cls:'delivered'},
+  {icon:'fa-plane',code:'TRK715923',cities:'FRA → DXB',status:'In Transit',cls:'transit'},
+  {icon:'fa-ship',code:'TRK384621',cities:'HAM → NYC',status:'At Sea',cls:'transit'}
+];
+const liveFeed=document.getElementById('liveFeed');
+let feedIdx=0;
+function renderFeed(){
+  const items=liveRoutes.slice(feedIdx,feedIdx+4).concat(liveRoutes.slice(0,Math.max(0,feedIdx+4-liveRoutes.length)));
+  liveFeed.innerHTML=items.map((r,i)=>`
+    <div class="live-item" style="animation-delay:${i*.08}s">
+      <div class="route-icon"><i class="fa-solid ${r.icon}"></i></div>
+      <div class="route-info">
+        <div class="route-code">${r.code}</div>
+        <div class="route-cities">${r.cities}</div>
+      </div>
+      <span class="route-status ${r.cls}">${r.status}</span>
+    </div>
+  `).join('');
+}
+renderFeed();
+setInterval(()=>{feedIdx=(feedIdx+1)%liveRoutes.length;renderFeed()},3500);
+
+/* ============ TRACKING DATA ============ */
+const trackingDB={
+  'TRK123456789':{
+    status:'in-transit',statusLabel:'In Transit',statusIcon:'fa-plane',
+    sender:'Acme Corp, USA',receiver:'John Doe, UAE',
+    package:'Electronics — 12 kg',method:'Air Freight',methodIcon:'fa-plane',
+    origin:'New York, USA',originCode:'JFK',originFlag:'🇺🇸',
+    destination:'Dubai, UAE',destCode:'DXB',destFlag:'🇦🇪',
+    location:'Frankfurt Hub, DE',eta:'June 23, 2026',progress:72,
+    timeline:[
+      {label:'Order Received',desc:'Shipment created in system',time:'Jun 18, 09:14',done:true},
+      {label:'Package Picked Up',desc:'Collected from sender, New York',time:'Jun 18, 14:32',done:true},
+      {label:'Left Origin Country',desc:'Departed JFK Airport, Flight GT482',time:'Jun 19, 02:18',done:true},
+      {label:'In Transit',desc:'Arrived Frankfurt Hub, Germany',time:'Jun 20, 11:45',done:true,current:true},
+      {label:'Arrived at Customs',desc:'Clearance in process, Dubai',time:'Jun 22, 08:00',done:false},
+      {label:'Out for Delivery',desc:'With local courier, Dubai',time:'Jun 23, 09:00',done:false},
+      {label:'Delivered',desc:'Signed by receiver',time:'Jun 23, 14:00',done:false}
+    ]
+  },
+  'TRK987654321':{
+    status:'out-for-delivery',statusLabel:'Out for Delivery',statusIcon:'fa-truck',
+    sender:'Berlin Tech GmbH',receiver:'Maria Silva, Brazil',
+    package:'Medical Supplies — 8 kg',method:'Air Freight',methodIcon:'fa-plane',
+    origin:'Berlin, Germany',originCode:'BER',originFlag:'🇩🇪',
+    destination:'São Paulo, Brazil',destCode:'GRU',destFlag:'🇧🇷',
+    location:'São Paulo, BR',eta:'Today, June 21',progress:92,
+    timeline:[
+      {label:'Order Received',desc:'Shipment created in system',time:'Jun 15, 08:22',done:true},
+      {label:'Package Picked Up',desc:'Collected from sender, Berlin',time:'Jun 15, 13:45',done:true},
+      {label:'Left Origin Country',desc:'Departed BER Airport, Flight GT917',time:'Jun 16, 04:10',done:true},
+      {label:'In Transit',desc:'In flight to São Paulo',time:'Jun 17, 09:30',done:true},
+      {label:'Arrived at Customs',desc:'Cleared Brazilian customs',time:'Jun 19, 16:22',done:true},
+      {label:'Out for Delivery',desc:'With local courier, São Paulo',time:'Jun 21, 08:15',done:true,current:true},
+      {label:'Delivered',desc:'Pending delivery',time:'Jun 21, 17:00',done:false}
+    ]
+  },
+  'TRK555666777':{
+    status:'delivered',statusLabel:'Delivered',statusIcon:'fa-circle-check',
+    sender:'Tokyo Exports Ltd',receiver:'Emma Wilson, UK',
+    package:'Fashion Goods — 5 kg',method:'Express',methodIcon:'fa-bolt',
+    origin:'Tokyo, Japan',originCode:'NRT',originFlag:'🇯🇵',
+    destination:'London, UK',destCode:'LHR',destFlag:'🇬🇧',
+    location:'London, UK',eta:'Delivered',progress:100,
+    timeline:[
+      {label:'Order Received',desc:'Shipment created in system',time:'Jun 12, 10:05',done:true},
+      {label:'Package Picked Up',desc:'Collected from sender, Tokyo',time:'Jun 12, 15:28',done:true},
+      {label:'Left Origin Country',desc:'Departed NRT Airport, Flight GT203',time:'Jun 13, 01:45',done:true},
+      {label:'In Transit',desc:'Arrived London Heathrow',time:'Jun 14, 08:12',done:true},
+      {label:'Arrived at Customs',desc:'UK customs cleared',time:'Jun 16, 11:30',done:true},
+      {label:'Out for Delivery',desc:'With Royal Mail courier',time:'Jun 17, 09:00',done:true},
+      {label:'Delivered',desc:'Signed by E. Wilson',time:'Jun 17, 14:22',done:true,current:true}
+    ]
+  },
+  'TRK111222333':{
+    status:'customs',statusLabel:'At Customs',statusIcon:'fa-file-shield',
+    sender:'Shanghai Industries',receiver:'Ahmed Khan, KSA',
+    package:'Industrial Parts — 45 kg',method:'Ocean Freight',methodIcon:'fa-ship',
+    origin:'Shanghai, China',originCode:'SHA',originFlag:'🇨🇳',
+    destination:'Riyadh, KSA',destCode:'RUH',destFlag:'🇸🇦',
+    location:'Jeddah Port, KSA',eta:'June 25, 2026',progress:58,
+    timeline:[
+      {label:'Order Received',desc:'Shipment created in system',time:'Jun 05, 09:00',done:true},
+      {label:'Package Picked Up',desc:'Collected from factory, Shanghai',time:'Jun 06, 14:15',done:true},
+      {label:'Left Origin Country',desc:'Departed Shanghai Port, Vessel GT-Oceanic',time:'Jun 08, 06:30',done:true},
+      {label:'In Transit',desc:'Crossing Indian Ocean',time:'Jun 12, 12:00',done:true},
+      {label:'Arrived at Customs',desc:'Jeddah Islamic Port, clearance in process',time:'Jun 20, 07:45',done:true,current:true},
+      {label:'Out for Delivery',desc:'Pending customs clearance',time:'Jun 24, 09:00',done:false},
+      {label:'Delivered',desc:'Pending delivery to Riyadh',time:'Jun 25, 16:00',done:false}
+    ]
+  }
+};
+
+/* ============ TRACKING LOGIC ============ */
+const trackForm=document.getElementById('trackForm');
+const trackInput=document.getElementById('trackInput');
+const trackBtn=document.getElementById('trackBtn');
+const resultSection=document.getElementById('trackingResult');
+
+function runTracking(code){
+  code=code.trim().toUpperCase();
+  const data=trackingDB[code];
+  if(!data){
+    alert('Tracking number not found. Try: TRK123456789, TRK987654321, TRK555666777, or TRK111222333');
+    return;
+  }
+  document.getElementById('resCode').innerHTML=code+' <button onclick="navigator.clipboard.writeText(\''+code+'\');this.innerHTML=\'<i class=\\\'fa-solid fa-check\\\'></i>\';setTimeout(()=>this.innerHTML=\'<i class=\\\'fa-solid fa-copy\\\'></i>\',1500)" aria-label="Copy"><i class="fa-solid fa-copy"></i></button>';
+  const badge=document.getElementById('resBadge');
+  badge.className='status-badge '+data.status;
+  badge.innerHTML=`<i class="fa-solid ${data.statusIcon}"></i> ${data.statusLabel}`;
+  document.getElementById('resSender').textContent=data.sender;
+  document.getElementById('resReceiver').textContent=data.receiver;
+  document.getElementById('resPackage').textContent=data.package;
+  document.getElementById('resMethod').innerHTML=`<i class="fa-solid ${data.methodIcon}"></i> ${data.method}`;
+  document.getElementById('resLocation').textContent=data.location;
+  document.getElementById('resEta').textContent=data.eta;
+  document.getElementById('resOriginCode').textContent=data.originCode;
+  document.getElementById('resOriginCity').textContent=data.origin;
+  document.getElementById('resOriginFlag').textContent=data.originFlag;
+  document.getElementById('resDestCode').textContent=data.destCode;
+  document.getElementById('resDestCity').textContent=data.destination;
+  document.getElementById('resDestFlag').textContent=data.destFlag;
+  document.getElementById('routeLine').style.setProperty('--progress',data.progress+'%');
+
+  // Timeline
+  const tl=document.getElementById('timeline');
+  tl.innerHTML=data.timeline.map(s=>`
+    <div class="timeline-step ${s.done?'done':''} ${s.current?'current':''}">
+      <div class="timeline-dot"><i class="fa-solid ${s.done?(s.current?'fa-location-dot':'fa-check'):'fa-circle'}" style="font-size:.75rem"></i></div>
+      <div class="timeline-content">
+        <h5>${s.label}</h5>
+        <p>${s.desc}</p>
+      </div>
+      <div class="timeline-time">${s.time}</div>
+    </div>
+  `).join('');
+
+  // Progress animation
+  const fill=document.getElementById('progressFill');
+  const pct=document.getElementById('progressPct');
+  fill.style.width='0%';
+  pct.textContent='0%';
+  resultSection.classList.add('active');
+  setTimeout(()=>{
+    resultSection.scrollIntoView({behavior:'smooth',block:'start'});
+    fill.style.width=data.progress+'%';
+    // Animate percentage
+    let cur=0;
+    const target=data.progress;
+    const start=performance.now();
+    const dur=1800;
+    function tick(now){
+      const p=Math.min((now-start)/dur,1);
+      const eased=1-Math.pow(1-p,3);
+      cur=Math.floor(eased*target);
+      pct.textContent=cur+'%';
+      if(p<1)requestAnimationFrame(tick);
+      else pct.textContent=target+'%';
+    }
+    requestAnimationFrame(tick);
+  },150);
+}
+
+trackForm.addEventListener('submit',e=>{e.preventDefault();runTracking(trackInput.value)});
+trackBtn.addEventListener('click',()=>runTracking(trackInput.value));
+document.querySelectorAll('.suggestion-chip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    trackInput.value=c.dataset.code;
+    runTracking(c.dataset.code);
+  });
+});
+
+/* ============ SHARE TRACKING ============ */
+function shareTracking(){
+  const code=document.getElementById('resCode').textContent.trim().split(' ')[0];
+  const url=window.location.href.split('#')[0]+'#track='+code;
+  if(navigator.share){
+    navigator.share({title:'Track Shipment '+code,text:'Track shipment '+code+' on GlobalTrack',url});
+  }else{
+    navigator.clipboard.writeText(url);
+    alert('Tracking link copied to clipboard!');
+  }
+}
+
+/* ============ QUOTE CALCULATOR ============ */
+function calcQuote(){
+  const w=parseFloat(document.getElementById('qWeight').value)||0;
+  const mult=parseFloat(document.getElementById('qService').value);
+  const from=document.getElementById('qFrom').value.trim();
+  const to=document.getElementById('qTo').value.trim();
+  if(!from||!to||w<=0){alert('Please fill in all fields');return}
+  // Simulated rate: base + weight × multiplier + distance factor
+  const base=25;
+  const distanceFactor=(from.length+to.length)*1.5;
+  const price=(base+w*mult*3.5+distanceFactor).toFixed(2);
+  document.getElementById('quotePrice').textContent='$'+price;
+  document.getElementById('quoteResult').classList.add('show');
+}
+
+/* ============ FAQ ACCORDION ============ */
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const q=item.querySelector('.faq-q');
+  const a=item.querySelector('.faq-a');
+  q.addEventListener('click',()=>{
+    const open=item.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(i=>{
+      i.classList.remove('active');
+      i.querySelector('.faq-a').style.maxHeight=null;
+    });
+    if(!open){
+      item.classList.add('active');
+      a.style.maxHeight=a.scrollHeight+'px';
+    }
+  });
+});
+
+/* ============ COUNTER ANIMATION ============ */
+const counters=document.querySelectorAll('.counter');
+const counterObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const target=+el.dataset.target;
+      const duration=2000;
+      const start=performance.now();
+      function tick(now){
+        const p=Math.min((now-start)/duration,1);
+        const eased=1-Math.pow(1-p,3);
+        el.textContent=Math.floor(eased*target);
+        if(p<1)requestAnimationFrame(tick);
+        else el.textContent=target;
+      }
+      requestAnimationFrame(tick);
+      counterObs.unobserve(el);
+    }
+  });
+},{threshold:.4});
+counters.forEach(c=>counterObs.observe(c));
+
+/* ============ SCROLL REVEAL ============ */
+const revealObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+},{threshold:.12,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+/* ============ CONTACT FORM ============ */
+function handleContact(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.submit-btn');
+  const original=btn.innerHTML;
+  btn.innerHTML='<i class="fa-solid fa-circle-check"></i> Message Sent!';
+  btn.style.background='#16a34a';
+  e.target.reset();
+  setTimeout(()=>{btn.innerHTML=original;btn.style.background=''},2800);
+}
+
+/* ============ TRACK TABS (visual only) ============ */
+document.querySelectorAll('.track-tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.track-tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
